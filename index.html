@@ -54,7 +54,7 @@ a.lnk{color:var(--mut);font-size:13px}
 .door.open{background:transparent;transition:background 1.3s}
 .handle{position:absolute;right:22px;top:40%;width:16px;height:120px;border-radius:9px;background:linear-gradient(90deg,#6d7f8c,#c7d4dc,#6d7f8c);box-shadow:0 3px 8px #0006}
 .leaf h2{margin:0;color:#0a3350;font-size:30px}
-.eaf p{margin:0;color:#35607a}
+.leaf p{margin:0;color:#35607a}
 .magnet{display:flex;gap:10px;font-size:34px}
 .leaf .btn{background:linear-gradient(160deg,#0f5d8c,#073a5a);color:#fff;box-shadow:0 4px 12px #0005}
 </style>
@@ -70,5 +70,166 @@ var PEOPLE=[
  {id:10,n:"guRoite" },{id:11,n:"Checho"},{id:13,n:"Kiko Yarza"}
 ];
 var AWARDS=[
-
+ {id:1,t:"Mayor liada del año"},
+ {id:3,t:"El más picado del año"},
+ {id:5,t:"El menos liado del año"},
+ {id:7,t:"Más probabilidad de irse de Loomis"},
+ {id:8,t:"El que más pitis se ha fumado en el año"},
+ {id:11,t:"Más mala copa del año"},
+ {id:12,t:"El más derrochador"},
+ {id:13,t:"El que más chupitos se ha bebido en el año"},
+ {id:14,t:"Al que más ganas tenemos de que se beba un chupito"},
+ {id:15,t:"Al que más ganas tenemos de que se beba un hidalgo"},
+ {id:16,t:"Desertor del año 2026",only:[2],sub:"hidalgo asegurado"},
+ {id:17,t:"A quien más le ha sentado peor dejar los canutos"},
+ {id:18,t:"El borracho cariñoso"},
+ {id:19,t:"Mayor tolerancia al alcohol (el más resistente)"},
+ {id:20,t:"El más quedao del año"},
+ {id:21,t:"El más despistado del año"}
 ];
+var RAFFLE={1:3,2:9,3:2,4:4,5:11,6:5,7:7,8:1,10:6,11:8,13:10};
+var FOOD=["🐟","🫛","🍕","🍦","🥩","🧊","🍤","🥟","🍨","🥦"];
+/* ================================= */
+var app=document.getElementById("app");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function pname(id){for(var i=0;i<PEOPLE.length;i++)if(PEOPLE[i].id==id)return PEOPLE[i].n;return null}
+var votes={},voter=0,snowOn=false;
+
+function snow(){
+ if(snowOn)return;snowOn=true;var s=document.getElementById("snow");
+ for(var i=0;i<22;i++){var f=el("i",0,i%3?"❄":"•");f.style.left=(Math.random()*100)+"%";f.style.fontSize=(10+Math.random()*14)+"px";
+  f.style.animationDuration=(7+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*12)+"s";s.appendChild(f)}}
+
+function shelf(n){var d=el("div","shelf");for(var i=0;i<5;i++)d.appendChild(el("span",0,FOOD[(n*3+i)%FOOD.length]));return d}
+
+function doorIntro(){
+ var d=el("div","door"),l=el("div","leaf");
+ l.appendChild(el("div","magnet","🧊 🐟 🍦"));
+ l.appendChild(el("h2",0,"Congelata Internacional"));
+ l.appendChild(el("p",0,"Premios de la cena · 19 de diciembre"));
+ var b=el("button","btn","Abrir el congelador ❄️");b.type="button";
+ b.onclick=function(){d.classList.add("open");setTimeout(function(){d.classList.add("gone")},1400)};
+ l.appendChild(b);l.appendChild(el("div","handle"));d.appendChild(l);document.body.appendChild(d)}
+
+function renderVote(){
+ app.textContent="";
+ app.appendChild(el("div","logo","❄ Congelata Internacional ❄"));
+ app.appendChild(el("h1",0,"Premios del año"));
+ app.appendChild(el("p","sub","Solo pueden votar los de la cena. Elige quién eres y rebusca en el congelador: puedes votarte a ti mismo. Los resultados son sorpresa hasta la cena."));
+ app.appendChild(shelf(0));
+ var bar=el("div","bar"),prog=el("div","prog"),pi=el("i");prog.appendChild(pi);
+ var cnt=el("div","cnt");bar.appendChild(prog);bar.appendChild(cnt);app.appendChild(bar);
+ var awChips=[],lockMsg=el("p","msg err","🔒 Elige quién eres para desbloquear los cajones.");
+ var rn=el("p","msg ok","");
+ function upd(){var n=Object.keys(votes).length;pi.style.width=(n/AWARDS.length*100)+"%";cnt.textContent=(voter?"Votas como "+pname(voter)+" · ":"Elige quién eres · ")+n+" de "+AWARDS.length+" cajones revisados";
+  awChips.forEach(function(b){b.disabled=!voter});lockMsg.style.display=voter?"none":"block";rn.textContent=voter?"🎟️ Tu número del sorteo: "+RAFFLE[voter]+" (secreto, no se lo digas a nadie). Lucía dirá el número al final de la cena y quien lo tenga pierde: se bebe un hidalgo.":""}
+ var idc=el("div","card");idc.appendChild(el("span","tag","Primero"));idc.appendChild(el("p","q","¿Quién eres?"));
+ var idch=el("div","chips");
+ PEOPLE.forEach(function(p){
+  var b=el("button","chip","🧊 "+p.n);b.type="button";b.setAttribute("aria-pressed",voter==p.id?"true":"false");
+  b.onclick=function(){voter=p.id;[].forEach.call(idch.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");upd()};
+  idch.appendChild(b)});
+ idc.appendChild(idch);idc.appendChild(lockMsg);idc.appendChild(rn);app.appendChild(idc);
+ AWARDS.forEach(function(a,i){
+  var c=el("div","card");c.appendChild(el("span","tag","Cajón "+(i+1)+" / "+AWARDS.length));
+  var qq=el("p","q",a.t);if(a.sub){var sm=el("small",0," · "+a.sub);sm.style.cssText="font-size:11px;font-weight:400;color:#8fb3c9";qq.appendChild(sm)}c.appendChild(qq);
+  var ch=el("div","chips");
+  cands(a).forEach(function(p){
+   var b=el("button","chip","🧊 "+p.n);b.type="button";b.setAttribute("aria-pressed",votes[a.id]==p.id?"true":"false");
+   b.onclick=function(){votes[a.id]=p.id;[].forEach.call(ch.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");upd()};
+   awChips.push(b);ch.appendChild(b)});
+  c.appendChild(ch);app.appendChild(c);
+  if(i%4==3&&i<AWARDS.length-1)app.appendChild(shelf(i))});
+ var go=el("button","btn","Congelar mi voto 🥶");go.type="button";
+ var out=el("div");
+ go.onclick=function(){
+  if(!voter){out.textContent="";out.appendChild(el("p","msg err","Elige primero quién eres (arriba del todo)."));return}
+  var n=Object.keys(votes).length;
+  if(n<AWARDS.length&&!window._warned){window._warned=1;out.textContent="";out.appendChild(el("p","msg err","Te faltan "+(AWARDS.length-n)+" premios. Pulsa otra vez si quieres enviarlo así."));return}
+  showCode(out)};
+ app.appendChild(go);app.appendChild(out);upd();
+}
+function makeCode(){
+ var nonce=Math.random().toString(36).slice(2,6),parts=[];
+ AWARDS.forEach(function(a){if(votes[a.id])parts.push(a.id+":"+votes[a.id])});
+ return "C19|"+voter+"|"+nonce+"|"+parts.join(";")}
+function showCode(out){
+ out.textContent="";var code=makeCode();
+ out.appendChild(el("p","msg","Voto congelado ✔. Envía este código por WhatsApp a Jaime (en privado, no al grupo):"));
+ out.appendChild(el("div","code",code));
+ var row=el("div","row"),cp=el("button","btn","Copiar código");cp.type="button";
+ var st=el("p","msg");
+ cp.onclick=function(){try{navigator.clipboard.writeText(code).then(function(){st.textContent="Copiado ✔";st.className="msg ok"},function(){st.textContent="No se pudo copiar: selecciona el texto a mano."})}catch(e){st.textContent="No se pudo copiar: selecciona el texto a mano."}};
+ var wa=el("a","btn sec","Enviar a Jaime por WhatsApp");wa.href="https://wa.me/34636537960?text="+encodeURIComponent(code);
+ row.appendChild(cp);row.appendChild(wa);out.appendChild(row);out.appendChild(st);
+}
+
+/* ===== Recuento (solo organizador, enlace con #resultados) ===== */
+function cands(a){
+ if(a.opts)return a.opts;
+ if(a.only)return PEOPLE.filter(function(p){return a.only.indexOf(p.id)>=0});
+ return PEOPLE}
+function validOpt(a,pe){
+ for(var i=0;i<AWARDS.length;i++)if(AWARDS[i].id==a)
+  return cands(AWARDS[i]).some(function(x){return x.id==pe});
+ return false}
+function parse(txt){
+ var m=txt.match(/C19\|[0-9]+\|[a-z0-9]+\|[0-9:;]*/gi)||[],seen={},byV={},dup=0,bad=0,inval=0,repl=0;
+ m.forEach(function(s){
+  if(seen[s]){dup++;return}seen[s]=1;
+  var p=s.split("|"),v=+p[1],b={},ok=true;
+  if(!pname(v)){inval++;return}
+  (p[3]||"").split(";").forEach(function(x){if(!x)return;var kv=x.split(":");
+   var a=+kv[0],pe=+kv[1];if(validOpt(a,pe))b[a]=pe;else ok=false});
+  if(!ok){bad++;return}
+  if(byV[v])repl++;byV[v]=b});
+ return {byV:byV,dup:dup,bad:bad,inval:inval,repl:repl}}
+function renderRes(){
+ app.textContent="";
+ app.appendChild(el("div","logo","❄ Congelata Internacional ❄"));
+ app.appendChild(el("h1",0,"Recuento de votos"));
+ app.appendChild(el("p","sub","Pega aquí los códigos que te lleguen, uno por línea. Cada persona cuenta una sola vez: si alguien manda dos, vale el último que pegues."));
+ var ta=el("textarea");ta.placeholder="C19|1|ab12|1:5;2:3;...";
+ try{ta.value=localStorage.getItem("c19_codes")||""}catch(e){}
+ app.appendChild(ta);
+ var rc=el("div","card");rc.appendChild(el("p","q","🎟️ Sorteo del hidalgo (solo organizador)"));
+ Object.keys(RAFFLE).map(function(k){return [RAFFLE[k],pname(+k)]}).sort(function(x,y){return x[0]-y[0]}).forEach(function(r){var d=el("div","medal");d.appendChild(el("span",0,"Nº "+r[0]));d.appendChild(el("span","msg",r[1]));rc.appendChild(d)});
+ app.appendChild(rc);
+ var out=el("div");app.appendChild(out);
+ var back=el("a","lnk","← Volver a la votación");back.href="#";app.appendChild(back);
+ function calc(){
+  try{localStorage.setItem("c19_codes",ta.value)}catch(e){}
+  out.textContent="";var r=parse(ta.value),ids=Object.keys(r.byV),B=ids.map(function(k){return r.byV[k]});
+  var vc=el("div","card");vc.appendChild(el("p","q","Han votado "+ids.length+" de "+PEOPLE.length));
+  var done=[],miss=[];PEOPLE.forEach(function(p){(r.byV[p.id]?done:miss).push(p.n)});
+  vc.appendChild(el("p","msg","✔ "+(done.join(", ")||"nadie todavía")));
+  vc.appendChild(el("p","msg","⏳ Faltan: "+(miss.join(", ")||"nadie")));
+  var extra=[];if(r.dup)extra.push(r.dup+" códigos repetidos ignorados");if(r.repl)extra.push(r.repl+" votos sustituidos por uno posterior de la misma persona");if(r.inval)extra.push(r.inval+" de personas que no están en la lista");if(r.bad)extra.push(r.bad+" códigos erróneos");
+  if(extra.length)vc.appendChild(el("p","msg err",extra.join(" · ")));
+  out.appendChild(vc);if(!B.length)return;
+  var medals={};
+  AWARDS.forEach(function(a){
+   var L=cands(a),cnt={};L.forEach(function(p){cnt[p.id]=0});
+   B.forEach(function(b){if(b[a.id])cnt[b[a.id]]++});
+   var max=0;L.forEach(function(p){if(cnt[p.id]>max)max=cnt[p.id]});
+   var c=el("div","card");c.appendChild(el("p","q",a.t));
+   L.slice().sort(function(x,y){return cnt[y.id]-cnt[x.id]}).filter(function(p){return cnt[p.id]>0}).forEach(function(p){
+    var w=cnt[p.id]==max;if(w&&!a.opts)medals[p.id]=(medals[p.id]||0)+1;
+    var r2=el("div","res"+(w?" w":""));r2.appendChild(el("span","n",(w?"🏆 ":"")+p.n));
+    var b=el("span","b"),i=el("i");i.style.width=(cnt[p.id]/max*100)+"%";b.appendChild(i);r2.appendChild(b);r2.appendChild(el("span","v",cnt[p.id]));c.appendChild(r2)});
+   if(max==0)c.appendChild(el("p","msg","Sin votos"));
+   out.appendChild(c)});
+  var mc=el("div","card");mc.appendChild(el("p","q","🥇 Medallero (premios ganados)"));
+  PEOPLE.slice().sort(function(x,y){return (medals[y.id]||0)-(medals[x.id]||0)}).forEach(function(p){
+   var d=el("div","medal");d.appendChild(el("span",0,p.n));d.appendChild(el("span",(medals[p.id]?"win":"msg"),medals[p.id]||0));mc.appendChild(d)});
+  mc.appendChild(el("p","msg","En caso de empate, el premio cuenta para todos los empatados."));
+  out.appendChild(mc)}
+ ta.oninput=calc;calc();
+}
+function route(){window._warned=0;if(location.hash==="#resultados")renderRes();else renderVote();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+snow();route();
+if(location.hash!=="#resultados")doorIntro();
+</script>
+</body>
+</html>
