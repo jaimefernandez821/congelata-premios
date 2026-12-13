@@ -123,7 +123,7 @@ function renderVote(){
  app.appendChild(el("div","logo","❄ Congelata Internacional ❄"));
  app.appendChild(el("h1",0,"Premios del año"));
  app.appendChild(el("p","sub","Solo pueden votar los de la cena. Elige quién eres y rebusca en el congelador: puedes votarte a ti mismo. Los resultados son sorpresa hasta la cena."));
- var nr=el("div","card");nr.appendChild(el("span","tag","Normas"));nr.appendChild(el("p","msg","🥃 El ganador de cada cajón se bebe un chupito al final de la cena. 🎟️ El sorteo del hidalgo también se hará al final de la cena."));app.appendChild(nr);
+ var nr=el("div","card");nr.appendChild(el("span","tag","Normas"));nr.appendChild(el("p","msg","🥃 El ganador de cada cajón se bebe un chupito al final de la cena. En caso de empate, beben todos los empatados. 🎟️ El sorteo del hidalgo también se hará al final de la cena."));app.appendChild(nr);
  app.appendChild(shelf(0));
  var bar=el("div","bar"),prog=el("div","prog"),pi=el("i");prog.appendChild(pi);
  var cnt=el("div","cnt");bar.appendChild(prog);bar.appendChild(cnt);app.appendChild(bar);
