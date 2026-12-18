@@ -105,7 +105,7 @@ var FOOD=["🐟","🫛","🍕","🍦","🥩","🧊","🍤","🥟","🍨","🥦"]
 /* ================================= */
 var app=document.getElementById("app");
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function pname(id){for(var i=0;i<PEOPLE.length;i++)if(PEOPLE[i].id==id)return PEOPLE[i].n;return null}
+function pname(id){for(var i=0;i<ALL.length;i++)if(ALL[i].id==id)return ALL[i].n;return null}
 function gname(id){for(var i=0;i<ALL.length;i++)if(ALL[i].id==id)return ALL[i].n;return null}
 var votes={},voter=0,snowOn=false;
 
@@ -140,7 +140,7 @@ function renderVote(){
   awChips.forEach(function(b){b.disabled=!voter});lockMsg.style.display=voter?"none":"block";rn.textContent=voter?"🎟️ Tu número del sorteo: "+RAFFLE[voter]+" (secreto, no se lo digas a nadie). Lucía dirá el número al final de la cena y quien lo tenga pierde: se bebe un hidalgo.":""}
  var idc=el("div","card");idc.appendChild(el("span","tag","Primero"));idc.appendChild(el("p","q","¿Quién eres?"));
  var idch=el("div","chips");
- PEOPLE.forEach(function(p){
+ ALL.forEach(function(p){
   var b=el("button","chip","🧊 "+p.n);b.type="button";b.setAttribute("aria-pressed",voter==p.id?"true":"false");
   b.onclick=function(){voter=p.id;[].forEach.call(idch.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");upd()};
   idch.appendChild(b)});
@@ -215,8 +215,8 @@ function renderRes(){
  function calc(){
   try{localStorage.setItem("c19_codes",ta.value)}catch(e){}
   out.textContent="";var r=parse(ta.value),ids=Object.keys(r.byV),B=ids.map(function(k){return r.byV[k]});
-  var vc=el("div","card");vc.appendChild(el("p","q","Han votado "+ids.length+" de "+PEOPLE.length));
-  var done=[],miss=[];PEOPLE.forEach(function(p){(r.byV[p.id]?done:miss).push(p.n)});
+  var vc=el("div","card");vc.appendChild(el("p","q","Han votado "+ids.length+" de "+ALL.length));
+  var done=[],miss=[];ALL.forEach(function(p){(r.byV[p.id]?done:miss).push(p.n)});
   vc.appendChild(el("p","msg","✔ "+(done.join(", ")||"nadie todavía")));
   vc.appendChild(el("p","msg","⏳ Faltan: "+(miss.join(", ")||"nadie")));
   var extra=[];if(r.dup)extra.push(r.dup+" códigos repetidos ignorados");if(r.repl)extra.push(r.repl+" votos sustituidos por uno posterior de la misma persona");if(r.inval)extra.push(r.inval+" de personas que no están en la lista");if(r.bad)extra.push(r.bad+" códigos erróneos");
