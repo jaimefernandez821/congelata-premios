@@ -20,6 +20,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b4a66 0%,#0b2133 
 @keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
 .logo{text-align:center;margin:6px 0 2px;font-size:13px;letter-spacing:4px;color:var(--mut);text-transform:uppercase}
 h1{font-size:32px;margin:4px 0 4px;text-align:center;color:var(--ice2);text-shadow:0 0 18px #4cc3ff99,0 2px 0 #0a3a55;letter-spacing:.5px}
+.venue{text-align:center;margin:0 auto 12px;width:fit-content;max-width:100%;padding:6px 16px;border:1px solid #ffd54a88;border-radius:999px;background:linear-gradient(160deg,#3a2a0a99,#1d150599);color:#ffe38a;font-weight:700;letter-spacing:.5px;box-shadow:0 0 14px #ffcf3f33}
+.venue small{display:block;font-weight:400;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d9bb6a}
 .sub{color:var(--mut);margin:0 0 16px;text-align:center}
 .shelf{display:flex;justify-content:space-around;font-size:30px;margin:0 0 14px;padding:6px 0 8px;border-bottom:3px solid #3a7ea3;box-shadow:0 8px 14px -10px #7fd8ff}
 .card{background:linear-gradient(160deg,#143650,#0d2234);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;box-shadow:inset 0 1px 0 #ffffff33,0 6px 18px #00000066;position:relative}
@@ -122,6 +124,7 @@ function doorIntro(){
  l.appendChild(el("div","magnet","🧊 🐟 🍦"));
  l.appendChild(el("h2",0,"Congelata Internacional"));
  l.appendChild(el("p",0,"Premios de la cena · 19 de diciembre"));
+ var lv=el("p",0,"🌾 en el bar La Espiga 🌾");lv.style.cssText="font-weight:700;color:#8a5a00";l.appendChild(lv);
  var b=el("button","btn","Abrir el congelador ❄️");b.type="button";
  b.onclick=function(){d.classList.add("open");setTimeout(function(){d.classList.add("gone")},1400)};
  l.appendChild(b);l.appendChild(el("div","handle"));d.appendChild(l);document.body.appendChild(d)}
@@ -130,6 +133,7 @@ function renderVote(){
  app.textContent="";
  app.appendChild(el("div","logo","❄ Congelata Internacional ❄"));
  app.appendChild(el("h1",0,"Premios del año"));
+ var vn=el("div","venue","🌾 Bar La Espiga 🌾");vn.appendChild(el("small",0,"en casa de un amigo"));app.appendChild(vn);
  app.appendChild(el("p","sub","Solo pueden votar los de la cena. Elige quién eres y rebusca en el congelador: puedes votarte a ti mismo. Los resultados son sorpresa hasta la cena."));
  var nr=el("div","card");nr.appendChild(el("span","tag","Normas"));nr.appendChild(el("p","msg","🥃 El ganador de cada cajón se bebe un chupito al final de la cena. En caso de empate, beben todos los empatados. 🎟️ El sorteo del hidalgo también se hará al final de la cena."));app.appendChild(nr);
  app.appendChild(shelf(0));
