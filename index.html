@@ -124,7 +124,6 @@ function doorIntro(){
  l.appendChild(el("div","magnet","🧊 🐟 🍦"));
  l.appendChild(el("h2",0,"Congelata Internacional"));
  l.appendChild(el("p",0,"Premios de la cena · 19 de diciembre"));
- var lv=el("p",0,"🌾 en el bar La Espiga 🌾");lv.style.cssText="font-weight:700;color:#8a5a00";l.appendChild(lv);
  var b=el("button","btn","Abrir el congelador ❄️");b.type="button";
  b.onclick=function(){d.classList.add("open");setTimeout(function(){d.classList.add("gone")},1400)};
  l.appendChild(b);l.appendChild(el("div","handle"));d.appendChild(l);document.body.appendChild(d)}
