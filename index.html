@@ -133,7 +133,7 @@ function renderVote(){
  app.textContent="";
  app.appendChild(el("div","logo","❄ Congelata Internacional ❄"));
  app.appendChild(el("h1",0,"Premios del año"));
- var vn=el("div","venue","🌾 Bar La Espiga 🌾");vn.appendChild(el("small",0,"en casa de un amigo"));app.appendChild(vn);
+ var vn=el("div","venue","🌾 Bar La Espiga 🌾");app.appendChild(vn);
  app.appendChild(el("p","sub","Solo pueden votar los de la cena. Elige quién eres y rebusca en el congelador: puedes votarte a ti mismo. Los resultados son sorpresa hasta la cena."));
  var nr=el("div","card");nr.appendChild(el("span","tag","Normas"));nr.appendChild(el("p","msg","🥃 El ganador de cada cajón se bebe un chupito al final de la cena. En caso de empate, beben todos los empatados. 🎟️ El sorteo del hidalgo también se hará al final de la cena."));app.appendChild(nr);
  app.appendChild(shelf(0));
